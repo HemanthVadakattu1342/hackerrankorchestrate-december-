@@ -1,0 +1,25 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["inspections"],
+  "properties": {
+    "inspections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["asset_path", "media_type", "observed_subject", "visible_text", "product_or_location_cues", "creative_hypothesis", "uncertainty", "frame_observations"],
+        "properties": {
+          "asset_path": {"type": "string"},
+          "media_type": {"type": "string", "enum": ["image", "video"]},
+          "observed_subject": {"type": "string"},
+          "visible_text": {"type": "array", "items": {"type": "string"}},
+          "product_or_location_cues": {"type": "array", "items": {"type": "string"}},
+          "creative_hypothesis": {"type": "string"},
+          "uncertainty": {"type": "string"},
+          "frame_observations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["time_seconds", "observation"], "properties": {"time_seconds": {"type": "number"}, "observation": {"type": "string"}}}}
+        }
+      }
+    }
+  }
+}

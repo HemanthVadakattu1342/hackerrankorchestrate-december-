@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["evaluations"],
+  "properties": {
+    "evaluations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "objective_alignment", "metric_interpretation", "guardrail_reasoning", "evidence_support", "uncertainty_handling", "creative_or_test_quality", "unsupported_or_inconsistent_claims", "notes"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "objective_alignment": {"type": "integer", "minimum": 0, "maximum": 2},
+          "metric_interpretation": {"type": "integer", "minimum": 0, "maximum": 2},
+          "guardrail_reasoning": {"type": "integer", "minimum": 0, "maximum": 2},
+          "evidence_support": {"type": "integer", "minimum": 0, "maximum": 2},
+          "uncertainty_handling": {"type": "integer", "minimum": 0, "maximum": 2},
+          "creative_or_test_quality": {"type": "integer", "minimum": 0, "maximum": 2},
+          "unsupported_or_inconsistent_claims": {"type": "array", "items": {"type": "string"}},
+          "notes": {"type": "string"}
+        }
+      }
+    }
+  }
+}

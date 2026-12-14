@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["plans"],
+  "properties": {
+    "plans": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["case_id", "funding_order", "rationale", "creative_recommendations", "proposed_tests", "uncertainty"],
+        "properties": {
+          "case_id": {"type": "string"},
+          "funding_order": {"type": "array", "items": {"type": "string"}},
+          "rationale": {"type": "string"},
+          "creative_recommendations": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["candidate_key", "element", "proposed_change", "reference", "source_id"], "properties": {"candidate_key": {"type": "string"}, "element": {"type": "string"}, "proposed_change": {"type": "string"}, "reference": {"type": "string"}, "source_id": {"type": "string"}}}},
+          "proposed_tests": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["candidate_key", "varied", "held_fixed", "decision_rule"], "properties": {"candidate_key": {"type": "string"}, "varied": {"type": "string"}, "held_fixed": {"type": "array", "items": {"type": "string"}}, "decision_rule": {"type": "string"}}}},
+          "uncertainty": {"type": "string"}
+        }
+      }
+    }
+  }
+}
